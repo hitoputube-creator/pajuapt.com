@@ -574,5 +574,6 @@ function draw(){slides.forEach((s,i)=>{const on=at===i;s.dataset.layer=on?0:1;s.
 function move(back){if(!reduced.matches){const copy=slides[at].cloneNode(true);copy.classList.add('st-leaving');if(back)copy.classList.add('st-backward');copy.inert=true;copy.setAttribute('aria-hidden','true');deck.append(copy);copy.addEventListener('animationend',()=>copy.remove(),{once:true});setTimeout(()=>copy.remove(),620)}at=1-at;draw()}
 function start(){clearInterval(timer);toggle.textContent=run?'Ⅱ':'▶';toggle.setAttribute('aria-label',run?'자동 순환 일시정지':'자동 순환 시작');if(run)timer=setInterval(()=>{if(!document.hidden&&!deck.matches(':hover')&&!el.contains(document.activeElement))move(false)},5500)}
 const manual=b=>{run=false;start();move(b)};el.querySelector('.st-prev').onclick=()=>manual(true);el.querySelector('.st-next').onclick=()=>manual(false);toggle.onclick=()=>{run=!run;if(run)toggle.blur();start()};reduced.addEventListener('change',e=>{if(e.matches){run=false;start()}});draw();start();})();</script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b9674bdd20a046019668b771233cf1c4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
